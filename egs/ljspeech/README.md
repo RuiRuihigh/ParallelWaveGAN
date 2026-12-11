@@ -59,6 +59,7 @@ original recordings resampled to 16 kHz.
 | `hubert_voc1` | 3.984 | 3.72 % | 7.55 | 0.427 | 61.4 | 0.873 |
 | `wavlm_voc1_2k` | decoded, not scored yet | | | | | |
 | [FocalCodec-Stream](https://huggingface.co/lucadellalib/focalcodec_50hz_2k_causal/tree/d39e41adc934f830f1416d35269a585f184b7fdc) (50 Hz, 2,048 codes, official decoder) | 4.130 | 3.40 % | 6.94 | 0.604 | 49.2 | 0.726 |
+| [WavTokenizer Small](https://huggingface.co/novateur/WavTokenizer/blob/917d513b3162144a78642448d3bb0516d1f51ed2/WavTokenizer_small_600_24k_4096.ckpt) (40 Hz, 4,096 codes, official decoder) | 3.857 | 5.58 % | 6.54 | 0.666 | 45.5 | 0.597 |
 
 **WER is saturated, not won.** The ground-truth recordings themselves transcribe
 at 3.00 % — that is Whisper's error on LJSpeech's archaic text, not vocoder
