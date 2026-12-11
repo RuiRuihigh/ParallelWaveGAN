@@ -42,10 +42,11 @@ directory, so download both into the same folder.
 
 ## Results
 
-LJSpeech `eval`, 250 utterances, 400k-step checkpoints, scored with
-[VERSA](https://github.com/wavlab-speech/versa) (`conf/versa.yaml`, identical
-across recipes). Ground truth is the real recording resampled to 16 kHz: a
-ceiling for these metrics, not a system.
+LJSpeech `eval`, 250 utterances, scored at 16 kHz with
+[VERSA](https://github.com/wavlab-speech/versa). The ParallelWaveGAN recipes
+use 400k-step checkpoints and identical `conf/versa.yaml` settings. Bold
+marks the best scores among those recipes. The ground-truth row uses the
+original recordings resampled to 16 kHz.
 
 | Model | UTMOS ↑ | Whisper WER ↓ | MCD ↓ | F0 corr ↑ | F0 RMSE ↓ | Spk sim ↑ |
 |---|---|---|---|---|---|---|
@@ -57,6 +58,7 @@ ceiling for these metrics, not a system.
 | `hubert_voc_v1Balk2000_ttskmeans` | 3.858 | 3.49 % | 7.57 | 0.474 | 59.6 | 0.866 |
 | `hubert_voc1` | 3.984 | 3.72 % | 7.55 | 0.427 | 61.4 | 0.873 |
 | `wavlm_voc1_2k` | decoded, not scored yet | | | | | |
+| [FocalCodec-Stream](https://huggingface.co/lucadellalib/focalcodec_50hz_2k_causal/tree/d39e41adc934f830f1416d35269a585f184b7fdc) (50 Hz, 2,048 codes, official decoder) | 4.130 | 3.40 % | 6.94 | 0.604 | 49.2 | 0.726 |
 
 **WER is saturated, not won.** The ground-truth recordings themselves transcribe
 at 3.00 % — that is Whisper's error on LJSpeech's archaic text, not vocoder
