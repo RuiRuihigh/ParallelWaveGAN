@@ -925,7 +925,7 @@ class Collater(object):
         return pad
 
 
-def main():
+def main(trainer_class=Trainer):
     """Run training process."""
     parser = argparse.ArgumentParser(
         description=(
@@ -1513,7 +1513,7 @@ def main():
         logging.info(criterion_)
 
     # define trainer
-    trainer = Trainer(
+    trainer = trainer_class(
         steps=0,
         epochs=0,
         data_loader=data_loader,
