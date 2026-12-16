@@ -63,11 +63,20 @@ original recordings resampled to 16 kHz.
 | [BigCodec](https://huggingface.co/Alethia/BigCodec/tree/c6548832eda95a09dcc3485d9b8ef097ce15f387) (80 Hz, 8,192 codes, official decoder) | 4.432 | 3.05 % | 2.44 % | 5.30 | 0.657 | 46.8 | 0.728 |
 | [UniCodec](https://huggingface.co/Yidiii/UniCodec_ckpt/tree/4aa066c627c33728da013f2f7db3d1beecb0b34c) (75 Hz, 16,384 codes, official decoder) | 4.434 | 3.32 % | 2.62 % | 4.10 | 0.684 | 45.4 | 0.964 |
 | [XCodec2](https://huggingface.co/HKUSTAudio/xcodec2/tree/e412427ed30f0cf9d5e3c95562113deb10a32d03) (50 Hz, 65,536 codes, official decoder) | 4.421 | 3.17 % | 2.55 % | 5.05 | 0.696 | 42.8 | 0.901 |
+| [Kanade 25 Hz](https://huggingface.co/frothywater/kanade-25hz/tree/16c9a61ff94a1a197306ab0d4c71865a2ffafbd1) (12,800 codes, Vocos, utterance embedding) | 4.394 | 3.12 % | 2.48 % | 6.77 | 0.686 | 43.8 | 0.711 |
+| Kanade 25 Hz (12,800 codes, Vocos, fixed same-speaker embedding) | 4.363 | 3.17 % | 2.51 % | 7.08 | 0.689 | 48.0 | 0.654 |
 
 The official codec checkpoints reconstruct the same 250 recordings. The
 original recordings scored 2.92 % WER and 2.40 % CER in those evaluations.
 The ground-truth row retains the published ParallelWaveGAN reference score.
 UniCodec uses its full codebook in the default evaluation mode.
+
+The two Kanade conditions decode the same content IDs for each utterance. The
+utterance condition uses each source utterance's continuous global embedding.
+The fixed condition uses the global embedding from `LJ050-0001`, a
+same-speaker recording outside the evaluation split. Kanade reconstruction
+used PyTorch SDPA on Apple Metal and the official Vocos decoder on CPU.
+Scoring used the same VERSA configuration on Delta as the other codecs.
 
 Among the 400k-step ParallelWaveGAN recipes, `phon_voc1` and
 `hubert_voc_v1Balk2000` are within 0.05 percentage points of the original
