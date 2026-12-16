@@ -48,30 +48,32 @@ use 400k-step checkpoints and identical `conf/versa.yaml` settings. Bold
 marks the best scores among those recipes. The ground-truth row uses the
 original recordings resampled to 16 kHz.
 
-| Model | UTMOS ↑ | Whisper WER ↓ | MCD ↓ | F0 corr ↑ | F0 RMSE ↓ | Spk sim ↑ |
-|---|---|---|---|---|---|---|
-| *ground truth* | *4.435* | *3.00 %* | — | — | — | — |
-| `phon_voc1` | **4.090** | **2.95 %** | **7.25** | **0.622** | **50.6** | **0.887** |
-| `hubert_voc_v1Balk2000` | 3.898 | 3.05 % | 7.43 | 0.479 | 56.8 | 0.881 |
-| `wavlm_voc1_1k` | 3.929 | 3.15 % | 7.66 | 0.293 | 66.2 | 0.869 |
-| `hubert_voc_v1Balk1000_ttskmeans` | 3.956 | 3.40 % | 7.48 | 0.423 | 60.6 | 0.878 |
-| `hubert_voc_v1Balk2000_ttskmeans` | 3.858 | 3.49 % | 7.57 | 0.474 | 59.6 | 0.866 |
-| `hubert_voc1` | 3.984 | 3.72 % | 7.55 | 0.427 | 61.4 | 0.873 |
-| `wavlm_voc1_2k` | decoded, not scored yet | | | | | |
-| [FocalCodec-Stream](https://huggingface.co/lucadellalib/focalcodec_50hz_2k_causal/tree/d39e41adc934f830f1416d35269a585f184b7fdc) (50 Hz, 2,048 codes, official decoder) | 4.130 | 3.40 % | 6.94 | 0.604 | 49.2 | 0.726 |
-| [WavTokenizer Small](https://huggingface.co/novateur/WavTokenizer/blob/917d513b3162144a78642448d3bb0516d1f51ed2/WavTokenizer_small_600_24k_4096.ckpt) (40 Hz, 4,096 codes, official decoder) | 3.857 | 5.58 % | 6.54 | 0.666 | 45.5 | 0.597 |
+| Model | UTMOS ↑ | Whisper WER ↓ | Whisper CER ↓ | MCD ↓ | F0 corr ↑ | F0 RMSE (Hz) ↓ | Spk sim ↑ |
+|---|---|---|---|---|---|---|---|
+| *ground truth* | *4.435* | *3.00 %* | — | — | — | — | — |
+| `phon_voc1` | **4.090** | **2.95 %** | — | **7.25** | **0.622** | **50.6** | **0.887** |
+| `hubert_voc_v1Balk2000` | 3.898 | 3.05 % | — | 7.43 | 0.479 | 56.8 | 0.881 |
+| `wavlm_voc1_1k` | 3.929 | 3.15 % | — | 7.66 | 0.293 | 66.2 | 0.869 |
+| `hubert_voc_v1Balk1000_ttskmeans` | 3.956 | 3.40 % | — | 7.48 | 0.423 | 60.6 | 0.878 |
+| `hubert_voc_v1Balk2000_ttskmeans` | 3.858 | 3.49 % | — | 7.57 | 0.474 | 59.6 | 0.866 |
+| `hubert_voc1` | 3.984 | 3.72 % | — | 7.55 | 0.427 | 61.4 | 0.873 |
+| `wavlm_voc1_2k` | decoded, not scored yet | | | | | | |
+| [FocalCodec-Stream](https://huggingface.co/lucadellalib/focalcodec_50hz_2k_causal/tree/d39e41adc934f830f1416d35269a585f184b7fdc) (50 Hz, 2,048 codes, official decoder) | 4.130 | 3.40 % | 2.56 % | 6.94 | 0.604 | 49.2 | 0.726 |
+| [WavTokenizer Small](https://huggingface.co/novateur/WavTokenizer/blob/917d513b3162144a78642448d3bb0516d1f51ed2/WavTokenizer_small_600_24k_4096.ckpt) (40 Hz, 4,096 codes, official decoder) | 3.857 | 5.58 % | 3.58 % | 6.54 | 0.666 | 45.5 | 0.597 |
+| [BigCodec](https://huggingface.co/Alethia/BigCodec/tree/c6548832eda95a09dcc3485d9b8ef097ce15f387) (80 Hz, 8,192 codes, official decoder) | 4.432 | 3.05 % | 2.44 % | 5.30 | 0.657 | 46.8 | 0.728 |
+| [UniCodec](https://huggingface.co/Yidiii/UniCodec_ckpt/tree/4aa066c627c33728da013f2f7db3d1beecb0b34c) (75 Hz, 16,384 codes, official decoder) | 4.434 | 3.32 % | 2.62 % | 4.10 | 0.684 | 45.4 | 0.964 |
+| [XCodec2](https://huggingface.co/HKUSTAudio/xcodec2/tree/e412427ed30f0cf9d5e3c95562113deb10a32d03) (50 Hz, 65,536 codes, official decoder) | 4.421 | 3.17 % | 2.55 % | 5.05 | 0.696 | 42.8 | 0.901 |
 
-**WER is saturated, not won.** The ground-truth recordings themselves transcribe
-at 3.00 % — that is Whisper's error on LJSpeech's archaic text, not vocoder
-damage — so `phon_voc1` and `hubert_voc_v1Balk2000` have no measurable
-intelligibility loss left, while `hubert_voc1` at 3.72 % does. What still
-separates every model from real speech is **naturalness and prosody**: UTMOS
-4.09 vs 4.44, and F0 correlation never above 0.62. Discrete tokens throw pitch
-away and the vocoder has to guess it back.
+The official codec checkpoints reconstruct the same 250 recordings. The
+original recordings scored 2.92 % WER and 2.40 % CER in those evaluations.
+The ground-truth row retains the published ParallelWaveGAN reference score.
+UniCodec uses its full codebook in the default evaluation mode.
 
-Per-utterance UTMOS also spreads much wider than ground truth (sd 0.26-0.31 vs
-0.065): the worst utterances are what drags these systems down, not a uniform
-quality drop.
+Among the 400k-step ParallelWaveGAN recipes, `phon_voc1` and
+`hubert_voc_v1Balk2000` are within 0.05 percentage points of the original
+recordings' WER. `phon_voc1` has the highest UTMOS (4.090) and F0 correlation
+(0.622) among those recipes. Their per-utterance UTMOS is more variable than
+that of the original recordings (standard deviation 0.26–0.31 vs. 0.065).
 
 ## Training behaviour
 
